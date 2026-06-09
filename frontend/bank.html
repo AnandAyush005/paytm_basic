@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank</title>  
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <form>
+    <button type="button" onclick="checkBalance()">checkBalance</button>
+    <p id="balance"></p>
+  </form>
+
+  <form>
+    <input type="text" placeholder="payeeName" id="payeeName">
+    <input type="number" placeholder="amount" id="amount">
+    <input type="button" value="submit" onclick="transaction()">
+  </form>
+
+  <script>
+    async function checkBalance() {
+      try {
+        const balanceElement = document.getElementById('balance');
+        const res = await axios.get(
+          'http://localhost:8000/api/v1/account/balance',
+          { headers: { token: localStorage.getItem("token") } }
+        );
+        balanceElement.innerText = `Balance: ${res.data.Balance}`;
+      } catch (error) {
+        console.error("error:", error);
+        alert("Balance check failed");
+      }
+    }
+
+    async function transaction() {
+      try {
+        const payeeName = document.getElementById("payeeName").value;
+        const amount = parseInt(document.getElementById("amount").value);
+
+        const res = await axios.post(
+          "http://localhost:8000/api/v1/account/transfer",
+          { payeeUsername: payeeName, balance : amount },
+          { headers: { token: localStorage.getItem("token") } }
+        );
+
+        alert('Transaction successful');
+      } catch (e) {
+        console.error("Error while making a transaction", e);
+        alert("Transaction failed");
+      }
+    }
+  </script>
+</body>
+</html>

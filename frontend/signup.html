@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signin</title>
+  <!-- Include Axios -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+  <input type="text" placeholder="username" id="username" required>
+  <input type="password" placeholder="password" id="password" required min="6">
+  <input type="text" placeholder="firstName" id="firstName" required>
+  <input type="text" placeholder="lastName" id="lastName"required>
+
+  <input type="submit" value="submit" onclick="signup()">
+
+  <script>
+    async function signup() {
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const firstName = document.getElementById("firstName").value;
+      const lastName = document.getElementById("lastName").value;
+
+      try {
+        const res = await axios.post('http://localhost:8000/api/v1/user/signup', {
+          username,
+          password,
+          firstName,
+          lastName
+        });
+
+        // window.location.href("http://localhost:8000/signin.html");
+
+        alert("Signup successful!");
+      } catch (err) {
+        console.error(err.response?.data || err.message);
+        alert("Signup failed!");
+      }
+    }
+  </script>
+</body>
+</html>
