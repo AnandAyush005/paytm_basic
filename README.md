@@ -1,4 +1,4 @@
-# Assignment: Payments Backend + Frontend
+# Payments Backend + Frontend
 
 ## Tech Stack
 
